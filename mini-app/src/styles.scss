@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body { height: 100%; margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.spacer { flex: 1 1 auto; }
+
+.main-container {
+  min-height: calc(100vh - 128px);
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+// Estilos para el login
+
+.full-width { width: 100%; margin-bottom: 15px; }
+
+// Estilos para el footer
+.app-footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.8rem;
+}

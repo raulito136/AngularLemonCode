@@ -1,0 +1,18 @@
+<mat-toolbar color="warn">
+  <span class="spacer"></span>
+  <nav>
+    <a mat-button routerLink="/dashboard">Dashboard</a>
+    <a mat-button routerLink="/gallery">Galería</a>
+    <a mat-button routerLink="/crud">CRUD</a>
+    <a mat-button routerLink="/profile">Perfil</a>
+  </nav>
+  
+  <span class="spacer"></span>
+  
+  <div class="user-info">
+    <span>Hola, <strong>{{ authService.getUsername() }}</strong></span>
+    <button mat-icon-button (click)="handleLogout()" title="Cerrar sesión">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

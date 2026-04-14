@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* Espacio entre botones del menú */
+  margin-left: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto; /* Empuja el nombre y el botón de logout al extremo derecho */
+  
+  .username {
+    font-size: 0.9rem;
+    /* Evita que el nombre se pegue mucho al botón */
+    margin-right: 5px; 
+  }
+}
+
+/* Estilo para el enlace activo */
+.active-link {
+  background: rgba(255, 255, 255, 0.2);
+  border-bottom: 2px solid white;
+}

@@ -1,0 +1,46 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <mat-card class="login-card">
+      <div class="login-header">
+        <div class="avatar-circle">
+          <mat-icon>lock_person</mat-icon>
+        </div>
+        <h2>Área Privada</h2>
+        <p>Introduce tus datos para continuar</p>
+      </div>
+      
+      <mat-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email de Usuario</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput formControlName="username" placeholder="master@lemoncode.net">
+            <mat-error *ngIf="loginForm.get('username')?.hasError('required')">El email es obligatorio</mat-error>
+            <mat-error *ngIf="loginForm.get('username')?.hasError('email')">Formato de email no válido</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <mat-icon matPrefix>key</mat-icon>
+            <input matInput type="password" formControlName="password">
+            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">La clave debe tener al menos 8 caracteres</mat-error>
+          </mat-form-field>
+
+          @if (errorMessage) {
+            <div class="error-banner">
+              <mat-icon>warning</mat-icon>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+
+          <button mat-flat-button color="primary" type="submit" 
+                  [disabled]="loginForm.invalid" 
+                  class="login-button">
+            ACCEDER AL PANEL
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
