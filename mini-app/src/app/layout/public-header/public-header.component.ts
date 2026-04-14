@@ -4,7 +4,6 @@ import { RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 
-// 1. Importa el componente del menú
 import { PublicMenuComponent } from '../public-menu/public-menu.component'; 
 
 @Component({

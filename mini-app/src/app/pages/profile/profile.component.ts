@@ -18,6 +18,5 @@ import { AuthService } from '../../services/auth';
 export class ProfileComponent {
   public title: string = 'Perfil de Usuario';
 
-  // Inyectamos el servicio para que el HTML pueda usarlo si lo necesita
   public authService = inject(AuthService);
 }

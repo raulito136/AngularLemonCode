@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core'; // Añadimos 'inject'
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthService } from './services/auth'; // Ajusta la ruta a tu servicio
-import { PublicHeaderComponent } from './layout/public-header/public-header.component'; // Importa tus headers
+import { AuthService } from './services/auth'; 
+import { PublicHeaderComponent } from './layout/public-header/public-header.component'; 
 import { PrivateHeaderComponent } from './layout/private-header/private-header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 
@@ -18,7 +18,6 @@ import { FooterComponent } from './layout/footer/footer.component';
   styleUrl: './app.scss'
 })
 export class App {
-  // Inyectamos el servicio para saber si el usuario está logueado
   public authService = inject(AuthService);
   
   protected readonly title = 'mini-app';
