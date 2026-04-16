@@ -1,7 +1,8 @@
 <div class="seccion-visor">
   <h2>{{ fotos[indiceActual].title }}</h2>
   <div class="marco-foto">
-    <img [src]="fotos[indiceActual].src" 
+    <img rotate 
+        [src]="fotos[indiceActual].src" 
          [alt]="fotos[indiceActual].title"
          [style.width.px]="ancho">
   </div>

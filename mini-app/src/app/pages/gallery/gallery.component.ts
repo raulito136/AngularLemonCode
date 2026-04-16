@@ -2,13 +2,15 @@ import { Component,ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
+import { RotateDirective } from '../../rotate';
 
 @Component({
   selector: 'app-gallery',
   imports: [
     CommonModule,
     MatCardModule,
-    MatDividerModule
+    MatDividerModule,
+    RotateDirective
   ],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.scss',
