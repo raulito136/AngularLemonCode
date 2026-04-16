@@ -1,10 +1,44 @@
-<div class="page-content">
-  <mat-card appearance="outlined">
-    <mat-card-content>
-      <h1>Bienvenido a la página de {{ title }}</h1>
-      <p>Este es el contenido de la sección {{ title }}. Actualmente el usuario está logueado: {{ authService.isLogged() }}</p>
-      <mat-divider></mat-divider>
-      <p style="margin-top: 10px;">Aquí irá la lógica de la {{ title }} en el futuro.</p>
-    </mat-card-content>
-  </mat-card>
+<div class="seccion-visor">
+  <h2>{{ fotos[indiceActual].title }}</h2>
+  <div class="marco-foto">
+    <img [src]="fotos[indiceActual].src" 
+         [alt]="fotos[indiceActual].title"
+         [style.width.px]="ancho">
+  </div>
+</div>
+
+<div class="seccion-controles">
+  <button (click)="anterior()" [disabled]="indiceActual === 0">Anterior</button>
+  <button (click)="siguiente()" [disabled]="indiceActual === fotos.length - 1">Siguiente</button>
+  <button (click)="cambiarTamano(50)">+</button>
+  <button (click)="cambiarTamano(-50)">-</button>
+  <button *ngIf="!reproductor" (click)="play()">▶ Play</button>
+  <button *ngIf="reproductor" (click)="stop()">■ Stop</button>
+</div>
+
+<hr>
+
+<div class="contenedor-paginacion">
+  <h3>Listado de imágenes</h3>
+  
+  <div class="controles-paginas">
+    <button (click)="anteriorLista()" [disabled]="inicioPagina === 0">
+      ⬅️ Listado anterior
+    </button>
+
+    <div class="seccion-lista" style="display: flex; gap: 10px;">
+      <div *ngFor="let foto of fotos | slice:inicioPagina:inicioPagina + 3; let i = index" 
+           class="miniatura"
+           [class.activa]="(i + inicioPagina) === indiceActual"
+           (click)="seleccionar(i + inicioPagina)"
+           style="cursor: pointer;">
+        
+        <img [src]="foto.src" [title]="foto.title" width="100">
+      </div>
+    </div>
+
+    <button (click)="siguienteLista()" [disabled]="inicioPagina + 3 >= fotos.length">
+      Siguiente listado ➡️
+    </button>
+  </div>
 </div>
